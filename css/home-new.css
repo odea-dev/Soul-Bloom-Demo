@@ -1,0 +1,145 @@
+/* New home look (2026-12-25), "one drop": lilac dawn, aubergine ink, one real flower over still water.
+   Loaded only on the home page. Backup No-1 does not use this file. */
+.tpl-home{--pearl:#F5F0F6;--ink-n:#2C1631;--ink-soft:#64506A;--wine:var(--c-btn,#4A2440);--edge:clamp(28px,7.4vw,132px);--f-new:"Bodoni Moda","Didot","Bodoni MT",Georgia,serif;background:var(--pearl)}
+
+/* menu: no box, just the words */
+.tpl-home .announce{display:none}
+.tpl-home .hdr{--row:76px;height:var(--bar);padding:0;transition:transform .6s var(--ease),background .4s}
+.tpl-home .hdr__in{max-width:none;height:100%;margin:0;padding:0 var(--edge);background:none;border-radius:0;box-shadow:none}
+.tpl-home .hdr.is-scrolled{background:rgba(245,240,246,.97)}
+.tpl-home .hdr.is-scrolled .hdr__in{box-shadow:none}
+.tpl-home .hdr .logo .lgx{height:34px;color:var(--ink-n)}
+.tpl-home .hdr__call{display:none}
+.tpl-home .nav__link{padding:0 clamp(.8rem,1.35vw,1.4rem);font-weight:500;font-size:.86rem;letter-spacing:.01em;color:var(--ink-n)}
+.tpl-home .nav__link::before{display:none}
+.tpl-home .nav__link:is(:hover,.is-active)>span,.tpl-home .has-kids:hover>.nav__link>span{transform:none}
+.tpl-home .nav__link>span{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:3px;transition:background-size .5s var(--ease)}
+.tpl-home .nav__link:is(:hover,.is-active)>span,.tpl-home .has-kids:hover>.nav__link>span{background-size:100% 1px}
+.tpl-home .nav__link:is(:hover,.is-active),.tpl-home .has-kids:hover>.nav__link{color:var(--wine)}
+.tpl-home .hdr__cta .btn{--bg:transparent;--fg:var(--ink-n);padding:.72em 1.35em;font-weight:500;font-size:.84rem;box-shadow:inset 0 0 0 1px rgba(51,32,47,.42)}
+.tpl-home .hdr__cta .btn::before{display:none}
+.tpl-home .hdr__cta .btn:hover{--bg:var(--wine);--fg:#fff;box-shadow:none}
+.tpl-home .hdr .burger{background:none;margin-right:-12px}
+.tpl-home .hdr .burger span{height:1.5px;left:11px;right:11px;background:var(--ink-n)}
+
+/* banner: one full-screen scene. --s is the size of one picture unit, worked out from the screen itself,
+   so the flower, the water line and the falling drop stay together on every screen shape */
+main>.hero.hero--calla:first-child{padding:0}
+.hero--calla{display:block;min-height:0;height:max(330px,100vh);height:max(330px,100svh);container-type:size;overflow:hidden;background:#D8D3F0}
+.lk{--s:max(100cqw/2000,min(.129cqh,.0864cqw));--line:80cqh;--right:0px;--up:420;position:absolute;inset:0;overflow:hidden}
+.lk__scene{position:absolute;inset:0;pointer-events:none}
+.lk__pic{position:absolute;max-width:none;right:var(--right);top:calc(var(--line) - (553 + var(--up))*var(--s));width:auto;height:calc((765 + var(--up))*var(--s))}
+.lk__water{position:absolute;left:0;top:calc(var(--line) - 23*var(--s));width:100%;height:calc(100cqh - var(--line) + 23*var(--s))}
+.lk__drop{position:absolute;width:calc(40*var(--s));height:auto;max-width:none;right:calc(var(--right) + 600*var(--s));top:calc(var(--line) - 61*var(--s));transform-origin:46% 0}
+.lk__drop--bead{transform:scale(.34)}
+/* the water melts into the next part of the page */
+.lk::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(36px,9cqh,90px);background:linear-gradient(transparent,rgba(255,255,255,.55) 60%,#fff);pointer-events:none}
+/* the words: one column, its left edge in line with the logo, centred between the menu and the water */
+.lk__copy{position:absolute;z-index:3;left:var(--edge);top:calc(var(--bar) + (var(--line) - var(--bar))*.5);transform:translateY(-50%);width:min(39cqw,600px)}
+.lk__copy>*{margin:0}
+.lk__eye{display:flex;align-items:center;gap:14px;font-size:clamp(.78rem,.95cqw,.98rem);font-weight:500;color:var(--wine)}
+.lk__eye::before{content:"";flex:none;width:38px;height:1px;background:currentColor}
+.lk__title{margin-top:clamp(12px,2.4cqh,28px);font-family:var(--f-new);font-weight:400;font-variation-settings:"opsz" 20;font-size:min(4.5cqw,10.4cqh,5.8rem);line-height:1.07;letter-spacing:-.025em;color:var(--ink-n);text-wrap:balance}
+.lk__title .w{padding-top:.08em;margin-top:-.08em}
+.lk__title .bloom-word{color:inherit;font-weight:400;padding-right:.04em}
+.lk__sub{margin-top:clamp(12px,2.6cqh,30px);max-width:29.5em;font-size:clamp(.9rem,1.14cqw,1.2rem);line-height:1.72;color:var(--ink-n);text-wrap:pretty}
+.lk__btns{display:flex;flex-wrap:wrap;align-items:center;gap:14px 30px;margin-top:clamp(16px,3.6cqh,40px)}
+.lk__btns .btn--primary{--bg:var(--wine);padding:1.08em 1.9em;font-weight:500;font-size:.94rem}
+.lk__btns .btn::before{display:none}
+.lk__btns .btn--primary:hover{box-shadow:0 16px 30px -16px rgba(74,36,64,.6)}
+.lk__btns .btn--ghost{--bg:transparent;--fg:var(--ink-n);min-height:44px;padding:0;border-radius:0;box-shadow:none;font-weight:500;font-size:.94rem}
+.lk__btns .btn--ghost .ic{display:none}
+.lk__btns .btn--ghost span{padding-bottom:4px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .5s var(--ease)}
+.lk__btns .btn--ghost:hover span{background-size:45% 1px}
+.lk__facts{position:absolute;z-index:3;left:var(--edge);bottom:max(20px,8.2cqh);display:flex;margin:0;padding:0;list-style:none;font-size:clamp(.82rem,.98cqw,1.02rem);font-weight:500;color:var(--ink-n)}
+.lk__facts li{margin:0;padding:0 1.5em;line-height:1.3}
+.lk__facts li::before{display:none}
+.lk__facts li:first-child{padding-left:0}
+.lk__facts li+li{border-left:1px solid rgba(44,22,49,.32)}
+/* tall screens: words above, flower below */
+@media (max-aspect-ratio:6/5){
+  .lk{--s:max(.0679cqh,100cqw/1360,min(100cqw/690,.0685cqh));--line:calc(100cqh - 170*var(--s));--right:min(0px,50cqw - 343*var(--s));--up:760}
+  .lk__copy{top:calc(var(--bar) + 2.6cqh);transform:none;right:var(--edge);width:auto}
+  .lk__title{font-size:min(7.4cqw,6cqh)}
+  .lk__sub{max-width:32em;font-size:1.06rem}
+  .lk__facts{display:none}
+}
+@media (max-aspect-ratio:6/5) and (max-width:640px){
+  .lk__copy{top:calc(var(--bar) + 1.6cqh)}
+  .lk__eye{font-size:.82rem}
+  .lk__eye::before{width:26px}
+  .lk__title{margin-top:1.3cqh;font-size:min(10.4cqw,5.2cqh);line-height:1.08}
+  .lk__sub{margin-top:1.5cqh;font-size:clamp(.84rem,1.9cqh,.96rem);line-height:1.56;text-wrap:balance}
+  .lk__btns{margin-top:1.8cqh;gap:6px 22px}
+  .lk__btns .btn--primary{padding:.95em 1.5em}
+  .lk__btns .btn{font-size:.88rem!important}
+  .lk::after{height:44px}
+}
+/* short phones: the small top line goes, the flower sits lower, so nothing touches */
+@media (max-aspect-ratio:6/5) and (max-width:640px){@container (max-height:715px){   /* asks the banner, not the screen: the screen's height changes when the address bar hides */
+  .lk{--s:max(.0702cqh,100cqw/1360);--line:calc(100cqh - 118*var(--s))}
+  .lk__eye{display:none}
+  .lk__title{margin-top:0}
+}}
+@media (max-aspect-ratio:6/5) and (max-width:350px){.lk__btns{gap:6px 16px}.lk__btns .btn--primary{padding:.9em 1.2em}.lk__btns .btn{font-size:.82rem!important}}
+/* phones on their side */
+@media (min-aspect-ratio:6/5) and (max-height:460px){
+  .lk__eye,.lk__facts{display:none}
+  .lk__copy{top:calc(var(--bar) + (100cqh - var(--bar))*.46);width:46cqw}
+  .lk__title{margin-top:0}
+  .lk__sub{font-size:.84rem;line-height:1.5}
+  .lk__btns .btn--primary{padding:.85em 1.5em}
+}
+@media (min-aspect-ratio:6/5) and (max-aspect-ratio:3/2){.lk__facts{font-size:.8rem}.lk__facts li{padding:0 .9em}.lk__copy{width:36cqw}.lk__title{font-size:min(5cqw,10cqh)}}
+
+/* nothing floats over the banner */
+.fab,.to-top,.bf3d{transition:opacity .45s}
+.at-hero :is(.fab,.bf3d,#bf-still){opacity:0!important;pointer-events:none}
+.at-hero .fab :is(a,button){pointer-events:none}
+
+@media (max-width:1100px){.tpl-home .hdr .logo .lgx{height:30px}}
+@media (max-width:900px){.tpl-home{--edge:clamp(24px,7.2vw,64px)}}
+@media (max-height:460px){.tpl-home .hdr{--row:58px}}
+
+/* Services drop-down */
+.tpl-home .mega__in{background:#FCFAFD;border-radius:18px;box-shadow:0 0 0 1px rgba(51,32,47,.07),0 40px 70px -40px rgba(51,32,47,.4)}
+.tpl-home .mega__list a{color:var(--ink-n)}
+.tpl-home .mega__list a :is(strong,b){color:var(--ink-n);font-weight:500}
+.tpl-home .mega__list a>span:first-child{background:#F0E8F2;color:var(--wine)}
+.tpl-home .mega__help{background:var(--wine);border-radius:12px}
+.tpl-home .mega__help img{opacity:.13;filter:grayscale(1)}
+.tpl-home .mega__help::before,.tpl-home .mega__help::after{background:none}
+.tpl-home .mega__help .mega__helpt{font-family:var(--f-new);font-variation-settings:"opsz" 16;font-weight:400}
+.tpl-home .mega__help .bloom-word{color:#E9D5E2}
+.tpl-home .mega__help .btn{--bg:#F5F0F6;--fg:var(--wine);font-weight:500}
+.tpl-home .mega__help .btn::before{display:none}
+
+/* phone menu: words on plain pearl */
+.tpl-home .mnav{background:var(--pearl)}
+.tpl-home .mnav::before,.tpl-home .mnav::after,.tpl-home .mnav__bg{display:none}
+.tpl-home .mnav__top{background:none;box-shadow:none;padding-inline:var(--edge)}
+.tpl-home .mnav__top .lgx{height:30px;color:var(--ink-n)}
+.tpl-home .mnav .burger--x{background:none;margin-right:-12px}
+.tpl-home .mnav .burger--x span{height:1.5px;background:var(--ink-n)}
+.tpl-home .mnav__in{padding-inline:var(--edge)}
+.tpl-home .mnav__list{background:none;box-shadow:none;border-radius:0;padding:0}
+.tpl-home .mnav__row{border-color:rgba(51,32,47,.12)}
+.tpl-home .mnav__link{min-height:66px;font-family:var(--f-new);font-variation-settings:"opsz" 18;font-size:1.75rem;color:var(--ink-n)}
+.tpl-home .mnav__more{background:none;color:var(--ink-n)}
+.tpl-home .mnav__kids a{color:var(--ink-n);background:none}
+.tpl-home .mnav__kids a .ic{color:var(--wine);background:none}
+.tpl-home .mnav__cta{margin-top:26px}
+.tpl-home .mnav__cta .btn{font-weight:500}
+.tpl-home .mnav__cta .btn--primary{--bg:var(--wine)}
+.tpl-home .mnav__cta .btn--ghost{--bg:transparent;--fg:var(--ink-n);box-shadow:inset 0 0 0 1px rgba(51,32,47,.35)}
+.tpl-home .mnav__open{color:var(--ink-soft)}
+
+/* first visit: the logo is drawn on the same plain pearl */
+.tpl-home .loader__bg{background:var(--pearl)}
+.tpl-home .loader__bg b,.tpl-home :is(.loader__door,.loader__ring,.loader__petals){display:none}
+.tpl-home .loader__bg{transition:opacity .7s var(--ease)}
+.tpl-home .loader__line span{background:var(--wine)}
+.tpl-home .cursor{display:none}
+.tpl-home.at-hero .scroll-vine{opacity:0}
+.tpl-home .scroll-vine span{background:var(--wine)}
+.tpl-home .mnav__more::before{border-color:var(--ink-n);border-width:0 1.5px 1.5px 0}.tpl-home .mnav__open .ic{color:var(--wine)}

@@ -1,0 +1,12 @@
+/* the small "under development" window of the demo */
+.soon{position:fixed;z-index:100000;inset:0;display:grid;place-items:center;padding:24px;background:rgba(53,22,63,.34);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.soon.is-open{opacity:1;visibility:visible}
+.soon__card{position:relative;box-sizing:border-box;width:min(100%,390px);padding:30px 30px 32px;border-radius:28px;background:#fff;text-align:center;box-shadow:0 40px 80px -30px rgba(53,22,63,.55);transform:translateY(18px) scale(.96);transition:transform .4s cubic-bezier(.2,1.2,.4,1)}
+.soon.is-open .soon__card{transform:none}
+.soon img{display:block;width:92px;height:92px;margin:0 auto 6px}
+.soon h2{margin:0;font:400 2rem/1.2 "Bodoni Moda",serif;color:#35163F}
+.soon p{margin:10px 0 22px;font:500 1rem/1.6 Manrope,sans-serif;color:#5B4663}.soon p b{color:#8A3FB4}
+.soon__ok{min-width:130px;height:48px;padding:0 28px;border:0;border-radius:99px;background:#4A2440;color:#fff;font:600 .98rem/1 Manrope,sans-serif;cursor:pointer}
+.soon__x{position:absolute;right:12px;top:12px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:#7B4A92;font:400 1.6rem/1 Manrope,sans-serif;cursor:pointer}.soon__x:hover{background:#F5EDFB}
+.soon button:focus-visible{outline:2px solid #8A3FB4;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.soon,.soon__card{transition:none}}

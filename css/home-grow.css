@@ -1,0 +1,77 @@
+/* "Small steps, real change": four real glasses on a white shelf. A drop falls into each, its roots spread and its plant grows; the photo melts into the white page on every side.
+   Every place is in photo units (the photo is 1600 x 900): --u is the size of one unit on the screen, --o and --t say which corner of the photo is shown. */
+.tpl-home main>.sec.sprt:not(.notes-sec){--u:calc(min(100vw,1680px,172vh)/1600);--o:0;--t:0;position:relative;margin:0;padding:0;border-radius:0;background:#fff;color:var(--c-text,#5B4663);overflow:hidden;overflow:clip}
+.sprt::before{display:none}
+.sprt__stage{position:relative;width:calc(1600*var(--u));height:calc(892*var(--u));margin-inline:auto}
+.sprt__h{position:absolute;inset:0;margin:0;padding:0;list-style:none}
+.sprt__h--b .sprt__bg{display:none}
+.sprt__bg img{position:absolute;left:0;top:0;display:block;width:calc(1600*var(--u));height:calc(900*var(--u));max-width:none}
+.sprt__i{position:static}
+.sprt__i :is(i,b){display:block;font-style:normal}
+.sprt__p,.sprt__r{position:absolute;left:calc((var(--x) - var(--o))*var(--u));top:calc((var(--y) - var(--t))*var(--u));width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u));transform-origin:var(--c) 98%}
+.sprt__r{transform-origin:var(--c) 0}
+.sprt__p b{height:100%;transform-origin:var(--c) 98%}
+.sprt :is(.sprt__p,.sprt__r,.sprt__petal) img{display:block;width:100%;height:100%;max-width:none;user-select:none;-webkit-user-drag:none}
+.sprt__t{position:absolute;left:calc((var(--gx) - var(--o))*var(--u));top:calc((754 - var(--t))*var(--u));display:grid;justify-items:center;width:max-content;transform:translateX(-50%);text-align:center}
+.sprt strong{font-family:var(--f-new);font-variation-settings:"opsz" 26;font-weight:400;font-size:max(27px,calc(58*var(--u)));line-height:1.12;color:var(--c-head,#35163F);font-variant-numeric:lining-nums}
+.sprt strong i{display:inline;margin-left:.04em;color:var(--c-accent,#8A3FB4);font:300 .58em/1 var(--f-body,Manrope,sans-serif);vertical-align:.3em}
+.sprt__t>span{margin-top:3px;font-weight:500;font-size:max(12.5px,calc(16*var(--u)));line-height:1.35;color:var(--c-text,#5B4663)}
+.sprt__copy{position:absolute;z-index:2;left:max(var(--gutter),calc(50vw - 780px));top:calc(92*var(--u))}
+.tpl-home main .sprt .xh{margin:0;max-width:none;text-align:left}
+.tpl-home main .sprt .h2{margin:0;font-size:clamp(33px,calc(64*var(--u)),68px);line-height:1.1;color:var(--c-head,#35163F)}
+.tpl-home main .sprt .h2 .bloom-word{color:var(--c-accent,#8A3FB4)}
+.tpl-home main .sprt .xh .lead{margin:clamp(8px,1vw,16px) 0 0;max-width:30em;font-size:clamp(15px,calc(18*var(--u)),18px)}
+.sprt__more{display:flex;flex-wrap:wrap;justify-content:center;gap:24px 60px;margin-block:20px 0;padding:0;list-style:none;text-align:center}
+.sprt__more strong{display:block}
+
+.sprt__perch{position:absolute;left:calc((652 - var(--o))*var(--u));top:calc((480 - var(--t))*var(--u));width:1px;height:1px}
+
+/* the drop, the ring it makes, and the falling petal: only drawn when there is movement */
+.sprt__drop,.sprt__ring,.sprt__petal{position:absolute;opacity:0;pointer-events:none}
+.sprt__drop{left:calc((var(--gx) - var(--o))*var(--u));top:calc((549 - var(--t))*var(--u));width:max(4px,calc(7*var(--u)));height:max(6px,calc(10*var(--u)));margin:calc(-8*var(--u)) 0 0 calc(-3.5*var(--u));border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(circle at 34% 68%,#fff 0 16%,rgba(255,255,255,0) 40%),linear-gradient(rgba(150,140,170,.35),rgba(110,100,135,.62))}
+.sprt__ring{left:calc((var(--gx) - 70 - var(--o))*var(--u));top:calc((541.5 - var(--t))*var(--u));width:calc(140*var(--u));height:calc(15*var(--u));border-radius:50%;box-shadow:inset 0 0 0 1px rgba(90,84,112,.5),inset 0 0 calc(7*var(--u)) rgba(255,255,255,.95)}
+.sprt__petal{left:calc((1392 - var(--o))*var(--u));top:calc((700 - var(--t))*var(--u));width:max(15px,calc(27*var(--u)))}
+
+/* waiting, then growing (the class is only set by the script, so without it the finished picture shows) */
+.sprt.is-live .sprt__p{transform:scale(.02,0)}
+.sprt.is-live .sprt__r{transform:scale(.3,.04);opacity:0}
+.sprt.is-live .sprt__t{opacity:0;transform:translate(-50%,14px)}
+.sprt.is-live .is-on .sprt__i{--d:calc(var(--k)*.16s)}
+.sprt.is-live .is-on .sprt__drop{animation:sprtDrop .34s cubic-bezier(.55,.05,.9,.5) var(--d) both}
+.sprt.is-live .is-on .sprt__ring{animation:sprtRing 1.5s cubic-bezier(.2,.7,.3,1) calc(var(--d) + .32s) both,sprtRing 3s cubic-bezier(.2,.7,.3,1) calc(var(--k)*2.2s + 7s) 1 both}
+.sprt.is-live .is-on .sprt__r{animation:sprtRoot 1s cubic-bezier(.25,.7,.3,1) calc(var(--d) + .3s) both}
+.sprt.is-live .is-on .sprt__p{animation:sprtPlant calc(1s + var(--k)*.1s) linear calc(var(--d) + .36s) both}
+.sprt.is-live .is-on .sprt__t{opacity:1;transform:translateX(-50%);transition:opacity .5s calc(var(--d) + .3s),transform .7s cubic-bezier(.2,.8,.2,1) calc(var(--d) + .3s)}
+@keyframes sprtDrop{0%{transform:translateY(calc(-215*var(--u)));opacity:0}22%{opacity:1}96%{opacity:1}100%{transform:none;opacity:0}}
+@keyframes sprtRing{0%{transform:scale(.04);opacity:0}14%{opacity:1}100%{transform:none;opacity:0}}
+@keyframes sprtRoot{0%{transform:scale(.3,.04);opacity:0}14%{opacity:1}100%{transform:none;opacity:1}}
+/* a shoot first, thin and quick; then it opens out and slows down, leaning a little as it goes */
+@keyframes sprtPlant{0%{transform:scale(.02,0)}8%{transform:scale(.08,.09) rotate(-3deg)}20%{transform:scale(.21,.31) rotate(-3.4deg)}34%{transform:scale(.4,.55) rotate(-1.6deg)}50%{transform:scale(.63,.77) rotate(1deg)}66%{transform:scale(.82,.905) rotate(1.3deg)}82%{transform:scale(.945,.975) rotate(.4deg)}92%{transform:scale(.988,.995) rotate(.08deg)}100%{transform:none}}
+
+/* afterwards: the plants breathe, and now and then a petal comes down */
+.sprt.is-calm.is-near .sprt__p b{animation:sprtSway calc(6.5s + var(--k)*.9s) ease-in-out infinite alternate}
+.sprt.is-calm.is-near .sprt__petal{animation:sprtFall 11s linear 1.2s infinite}
+.sprt.is-calm.is-near .sprt__petal img{animation:sprtFlutter 11s ease-in-out 1.2s infinite}
+@keyframes sprtSway{0%{transform:none}30%{transform:rotate(.55deg)}70%{transform:rotate(-.5deg)}100%{transform:none}}
+@keyframes sprtFall{0%{transform:translate3d(calc(-200*var(--u)),calc(-455*var(--u)),0);opacity:0}4%{opacity:1}44%{transform:none;opacity:1}84%{transform:none;opacity:1}94%,100%{transform:none;opacity:0}}
+@keyframes sprtFlutter{0%{transform:rotate(-70deg) scale(.7)}10%{transform:translateX(calc(46*var(--u))) rotate(-10deg)}20%{transform:translateX(calc(-30*var(--u))) rotate(-64deg)}31%{transform:translateX(calc(36*var(--u))) rotate(22deg)}40%{transform:translateX(calc(-6*var(--u))) rotate(-14deg)}44%,100%{transform:none}}
+
+@media (min-width:768px) and (max-width:1023px){.tpl-home main .sprt .xh .lead{max-width:17em}}
+/* phone: the same photo in two rows, two glasses each, so everything stays big enough to see */
+@media (max-width:767px){
+  .tpl-home main>.sec.sprt:not(.notes-sec){--u:calc(100vw/780);padding-top:clamp(30px,9vw,52px)}
+  .sprt__copy{position:static;padding-inline:var(--gutter)}
+  .tpl-home main .sprt .xh{text-align:center}
+  .tpl-home main .sprt .h2{font-size:clamp(30px,9.4vw,46px)}
+  .tpl-home main .sprt .xh .lead{margin-inline:auto}
+  .sprt__stage{width:auto;height:auto}
+  .sprt__h{position:relative;inset:auto;overflow:hidden;overflow:clip}
+  .sprt__h--a{--o:49;--t:330;height:calc((760 - 330)*var(--u) + 66px);margin-top:clamp(4px,3vw,20px)}
+  .sprt__h--b{--o:700;--t:-6;height:calc(766*var(--u) + 66px);margin-top:clamp(10px,4vw,26px)}
+  .sprt__h--b .sprt__bg{display:block}
+  .sprt__bg img{top:calc(-1*var(--t)*var(--u));width:calc(780*var(--u))}
+  .sprt strong{font-size:clamp(29px,9vw,44px)}
+  .sprt__t>span{font-size:clamp(13px,3.7vw,17px)}
+  .sprt.is-live .is-on .sprt__i{--d:calc(var(--m)*.16s)}
+}
+@media (prefers-reduced-motion:reduce){.sprt *{animation:none!important;transition:none!important}}

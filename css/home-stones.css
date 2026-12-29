@@ -1,0 +1,43 @@
+/* "Stones in water": clear shallow water over white sand that fades into the page, so the section has no edge at all. Six real stones lie in it.
+   The waves are drawn live on the canvas: they bend the view of the sand and are drawn under the stones. */
+.tpl-home main>.sec.stn:not(.notes-sec){margin-inline:0;border-radius:0;padding:0;margin-bottom:0;background:#fff;color:var(--c-text,#5B4663)}
+.tpl-home main>.sec.stn+.sec:not(.notes-sec){padding-top:clamp(30px,3.4vw,64px)}
+.stn__pool{--floor:url(../img/stones/floor.webp?v=3);position:relative;isolation:isolate;display:grid;grid-template:auto 1fr/minmax(0,.78fr) minmax(0,1.22fr);column-gap:clamp(24px,4vw,84px);align-items:start;min-height:min(45vw,770px);padding:clamp(86px,7.6vw,146px) max(var(--gutter),calc(50vw - 780px)) clamp(72px,6vw,116px);overflow:hidden;overflow:clip}
+.stn__floor{position:absolute;z-index:-2;inset:0;background:var(--floor) 50%/cover no-repeat;-webkit-mask:linear-gradient(transparent,#000 24%,#000 76%,transparent);mask:linear-gradient(transparent,#000 24%,#000 76%,transparent)}
+.stn__water{position:absolute;z-index:-1;inset:0;width:100%;height:100%;pointer-events:none}
+.stn__copy{align-self:end}
+.stn .xh{margin:0;max-width:none;text-align:left}
+.tpl-home main .stn .h2{margin:12px 0 0;color:var(--c-head,#35163F);text-wrap:balance}
+.tpl-home main .stn .h2 .bloom-word{color:var(--c-accent,#8A3FB4)}
+.tpl-home .stn .eyebrow{color:#7B4A92}
+.tpl-home .stn .xh .lead{max-width:32ch;margin:18px 0 0;text-wrap:balance}
+.stn__row{grid-area:1/2/3/3;align-self:center;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(30px,3.6vw,64px) clamp(8px,1.6vw,34px);margin:0;padding:0;list-style:none}
+.stn__row button{position:relative;display:grid;justify-items:center;width:100%;padding:0 0 6px;border:0;background:none;color:#4A2F55;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.stn__row i{display:block;position:relative;width:min(74%,178px);transform-origin:46% 47%;transition:transform 1s cubic-bezier(.22,1.2,.36,1)}
+.stn__row i::before{content:"";position:absolute;z-index:-1;left:14%;top:20%;width:96%;height:88%;border-radius:50%;background:radial-gradient(closest-side,rgba(48,40,66,.13),rgba(48,40,66,.05) 58%,transparent);pointer-events:none}   /* the long soft shadow on the sand */
+.stn__row img{position:relative;display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.stn__row span{position:relative;margin-top:clamp(2px,.4vw,8px);padding-bottom:7px;font-weight:600;font-size:clamp(.86rem,1.06vw,1.08rem);line-height:1.3;text-align:center;text-wrap:balance;transition:color .4s}
+.stn__row span::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--c-accent,#8A3FB4);transform:scaleX(0);transition:transform .8s var(--ez)}
+.stn__row [aria-pressed=true]{color:var(--c-head,#35163F)}
+.stn__row [aria-pressed=true] i{transform:scale(1.07)}
+.stn__row [aria-pressed=true] span::after{transform:none}
+.stn__row button:active i{transform:scale(.95);transition-duration:.16s}
+@media (hover:hover){.stn__row button:not([aria-pressed=true]):hover i{transform:scale(1.035)}}
+.stn__row button:focus-visible{outline:2px solid var(--c-accent,#8A3FB4);outline-offset:6px;border-radius:26px}
+.stn__say{grid-area:2/1;display:grid;align-content:start;gap:22px;min-height:190px;margin-top:clamp(28px,3vw,48px)}
+.stn__say p{margin:0;max-width:34ch;color:#4A2F55;font-size:clamp(1.05rem,1.2vw,1.22rem);line-height:1.6;text-wrap:pretty}
+.stn__acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .5s,transform .7s var(--ez),visibility 0s .5s}
+.is-chosen .stn__acts{opacity:1;visibility:visible;transform:none;transition:opacity .6s .15s,transform .7s var(--ez) .15s,visibility 0s}
+.stn .xlink{color:var(--c-btn,#4A2440)}
+.stn__perch{position:absolute;right:4.5%;top:9%;width:1px;height:1px}
+.stn__ring{position:absolute;z-index:-1;border:2px solid rgba(120,108,138,.34);border-radius:50%;pointer-events:none}
+@media (max-width:900px){
+  .stn__pool{--floor:url(../img/stones/floor-m.webp?v=3);grid-template:auto auto auto/minmax(0,1fr);min-height:0;padding:clamp(54px,13.5vw,112px) var(--gutter) clamp(46px,11.5vw,98px)}
+  .stn .xh{text-align:center}.tpl-home .stn .eyebrow{justify-content:center}.stn .eyebrow::after{content:"";flex:none;width:34px;height:1px;background:currentColor;opacity:.75}.tpl-home .stn .xh .lead{max-width:none;margin:12px auto 0}
+  .stn__row{grid-area:2/1;gap:22px 6px;margin-top:clamp(20px,5vw,50px)}
+  .stn__row i{width:min(86%,150px)}
+  .stn__perch{right:13%;top:5%}
+  .stn__say{grid-area:3/1;justify-items:center;gap:18px;min-height:148px;margin-top:24px;text-align:center}
+  .stn__acts{justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.stn__row i,.stn__acts,.stn__row span::after{transition:none}}

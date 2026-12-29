@@ -1,0 +1,17 @@
+/* Phones: one rhythm for the new sections. Same heading size, same text size, everything on the middle line, the same air between sections. */
+@media (max-width:767px){
+  .tpl-home main :is(.gr__say,.shf,.stn,.sprt) .h2{font-size:clamp(32px,9.3vw,46px)!important;line-height:1.1;text-wrap:balance}
+  .tpl-home main :is(.shf,.stn,.sprt) .xh .h2,.tpl-home main .gr__say .h2{margin-top:12px}
+  .tpl-home main :is(.shf,.stn,.sprt) .xh .lead{max-width:22em;margin:12px auto 0;font-size:1rem;line-height:1.6;text-wrap:balance}
+  .tpl-home .notes__hint{margin-top:52px;font-size:1.4rem}
+  .tpl-home .notes__points{justify-content:start;width:fit-content;max-width:100%;margin:26px auto 0}
+  .tpl-home .notes__points li{text-wrap:balance}
+  .tpl-home main>.sec.shf:not(.notes-sec){padding-block:44px 40px}
+  .tpl-home main>.sec.sprt:not(.notes-sec){padding-bottom:26px}
+  /* the floating buttons: one low row, so they cover as little as possible */
+  .tpl-home .fab{flex-direction:row;align-items:center;gap:8px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  .tpl-home .fab__wa{width:46px;height:46px}.tpl-home .fab__wa .ic{width:24px;height:24px}
+  .tpl-home .fab__book{min-height:46px;padding:0 16px;font-size:.92rem;font-weight:700}
+  .tpl-home .to-top{left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:44px;height:44px}
+}
+@media (min-width:768px) and (max-width:980px){.tpl-home .notes__points{justify-content:start;width:fit-content;margin-inline:auto}}
