@@ -68,8 +68,8 @@ void main(){ vec2 u=gl_PointCoord-.5;
   /* the lights are worked out on another processor thread (home-grains-prep.js), so the page never stops for them */
   const prep = new URL("home-grains-prep.js?v=1", me).href, wait = new Map(); let job = 0, crew = null;
   try { if (window.Worker && window.OffscreenCanvas && window.createImageBitmap) { crew = new Worker(prep, { type: "module" }); crew.onmessage = (e) => { const f = wait.get(e.data.id); wait.delete(e.data.id); if (f) f(e.data.d); }; crew.onerror = () => { crew = null; wait.forEach((f) => f()); wait.clear(); }; } } catch (e) { crew = null; }
-  async function load() { const id = ++job;                                                 // take the flower's own colours
-    const [x0, y0] = FROM[kind()], k = pic.naturalHeight / (765 - y0), box = [(735 - x0) * k, (40 - y0) * k, 560 * k, 460 * k];
+  async function load() { const id = ++job; if (pic.decode) await pic.decode().catch(() => {}); if (id !== job) return;                                                 // take the flower's own colours
+    const [x0, y0] = FROM[kind()], k = pic.naturalHeight / (965 - y0), box = [(735 - x0) * k, (40 - y0) * k, 560 * k, 460 * k];
     const flower = () => createImageBitmap(pic, ...box.map(Math.round), { resizeWidth: 560, resizeHeight: 460 }); let data = null;
     if (crew) { const cut = await flower().catch(() => null); if (cut && crew) data = await new Promise((r) => { wait.set(id, r); crew.postMessage({ cut, n: [EACH, FLOW, RED], id }, [cut]); setTimeout(r, 9000); }); }
     if (id !== job) return;
@@ -81,7 +81,7 @@ void main(){ vec2 u=gl_PointCoord-.5;
   }
   function fit() {
     if (!ready) return;
-    const b = (calm ? cv : stage).getBoundingClientRect(), q = pic.getBoundingClientRect(), [x0, y0] = FROM[kind()], s = q.height / (765 - y0); W = b.width; H = b.height; const was = run; run = Math.max(1, hero.offsetHeight - H); if (run !== was || !films.length) hand();
+    const b = (calm ? cv : stage).getBoundingClientRect(), q = pic.getBoundingClientRect(), [x0, y0] = FROM[kind()], s = q.height / (965 - y0); W = b.width; H = b.height; const was = run; run = Math.max(1, hero.offsetHeight - H); if (run !== was || !films.length) hand();
     cv.width = Math.round(W * sharp); cv.height = Math.round(H * sharp); gl.viewport(0, 0, cv.width, cv.height);
     gl.uniform3f(U.S, s, q.left - b.left - x0 * s, q.top - b.top - y0 * s); gl.uniform2f(U.R, W, H); gl.uniform1f(U.d, sharp);
     const tall = H > W * .834, z = tall ? Math.min(W * .5, H * .3) : Math.min(H * .62, W * .284), nose = tall ? W * .5 - z * .13 : W * .278, y = tall ? H * .085 : H - z * 1.33;
@@ -136,6 +136,6 @@ void main(){ vec2 u=gl_PointCoord-.5;
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (!seen) { p = goal(); paint(); } wake(); }).observe(hero);
   if (matchMedia("(hover:hover) and (pointer:fine)").matches) addEventListener("pointermove", (e) => { const top = stage.getBoundingClientRect().top; tx = e.clientX; ty = e.clientY - top; if (!ms) { mx = tx; my = ty; ms = 1; } }, { passive: true });
   cv.addEventListener("webglcontextlost", () => { ready = false; cv.style.display = "none"; });
-  const begin = () => { run = Math.max(1, hero.offsetHeight - stage.offsetHeight); hand(); p = goal(); paint(); const go = () => { load(); pic.addEventListener("load", load); new ResizeObserver(fit).observe(stage); wake(); }; go(); };
+  const begin = () => { run = Math.max(1, hero.offsetHeight - stage.offsetHeight); hand(); p = goal(); paint(); const go = () => { load(); pic.addEventListener("load", load); new ResizeObserver(fit).observe(stage); hero.addEventListener("sb:fit", fit); wake(); }; go(); };
   if (pic.complete && pic.naturalWidth) begin(); else pic.addEventListener("load", begin, { once: true });
 })();

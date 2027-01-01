@@ -43,7 +43,7 @@
       // one step of the water: r = height, g = height before. A stone (mask) is a wall: the wave turns back from it.
       const step = prog(`uniform vec4 a,b;float g(vec2 d,float h){vec2 q=u+d*px;return texture(m,q).r>.5?h:texture(w,q).r;}
 void main(){vec2 c=texture(w,u).rg;float s=g(vec2(1,0),c.r)+g(vec2(-1,0),c.r)+g(vec2(0,1),c.r)+g(vec2(0,-1),c.r)-4.*c.r;float h=(2.*c.r-c.g+.13*s);h=mix(h,c.r,.0016)*.9945;
-vec2 e=min(u,1.-u)/px;h*=1.-.05*smoothstep(12.,0.,min(e.x,e.y));
+vec2 e=min(u,1.-u)/px;h*=1.-.05*(1.-smoothstep(0.,12.,min(e.x,e.y)));
 vec2 q=(u/px-a.xy)/a.zw;float d=(length(q)-1.)*min(a.z,a.w);h+=b.x*exp(-d*d/5.);o=vec4(texture(m,u).r>.5?0.:h,c.r,0.,1.);}`);
       const draw = prog(`uniform sampler2D s;uniform vec4 c;uniform float n;uniform vec4 a;float h(vec2 d){return texture(w,u+d*px).r;}
 void main(){float l=h(vec2(-1,0)),r=h(vec2(1,0)),d=h(vec2(0,-1)),t=h(vec2(0,1)),z=h(vec2(0));vec2 g=vec2(r-l,t-d);float k=l+r+t+d-4.*z;
@@ -55,7 +55,7 @@ float A=n*clamp(min(u.y,1.-u.y)/.24,0.,1.);o=vec4(C*A,A);}`);
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
       const tex = (f) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, f], [gl.TEXTURE_MAG_FILTER, f], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return t; };
       const A = [0, 1].map(() => ({ t: tex(gl.LINEAR), f: gl.createFramebuffer() })), mask = tex(gl.NEAREST), sand = tex(gl.LINEAR);
-      let sandy = 0, asp = 1; const floor = () => { const u = getComputedStyle(pool.querySelector(".stn__floor")).backgroundImage.slice(5, -2), im = new Image(); if (u === sandy) return; sandy = u; im.onload = async () => { if (window.SB && SB.quiet) await new Promise((r) => SB.quiet(r, 2500)); asp = im.naturalWidth / im.naturalHeight; gl.bindTexture(gl.TEXTURE_2D, sand); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, gl.RGB, gl.UNSIGNED_BYTE, im); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); wet = true; wake(); }; im.src = u; };
+      let sandy = 0, asp = 1; const floor = () => { const u = getComputedStyle(pool.querySelector(".stn__floor")).backgroundImage.slice(5, -2), im = new Image(); if (u === sandy) return; sandy = u; im.onload = async () => { if (im.decode) await im.decode().catch(() => {}); if (window.SB && SB.quiet) await new Promise((r) => SB.quiet(r, 2500)); asp = im.naturalWidth / im.naturalHeight; gl.bindTexture(gl.TEXTURE_2D, sand); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, gl.RGB, gl.UNSIGNED_BYTE, im); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); wet = true; wake(); }; im.src = u; };
       const BEND = 240; let born = 0, nap = 0, wet = false, W = 0, Hh = 0, cell = 3, cur = 0, spots = [], ok = true, dirty = true, live = false, raf = 0, last = 0, bank = 0, until = 0, hum = 0, now = 0; const src = [];
       const size = () => {
         const w = pool.clientWidth, h = pool.clientHeight; if (!w) return; floor(); cell = Math.max(w < 700 ? 2.2 : 3, w / 560); W = Math.round(w / cell); Hh = Math.round(h / cell);

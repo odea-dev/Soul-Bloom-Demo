@@ -30,6 +30,9 @@
     go.forEach((b) => b.addEventListener("click", () => pick((aim < 0 ? now : aim) + +b.dataset.shelfGo)));
     new ResizeObserver(() => { const keep = Math.max(0, now); size(); row.scrollLeft = F[keep] * max; draw(); }).observe(row);
     size(); draw();
+    /* every picture of the shelf, also those still hidden at the side, is unpacked well before the section comes, and stays ready */
+    const pics = [...box.querySelectorAll("[data-shelf-pic]")], warm = () => pics.forEach((i) => { if (i.decode) i.decode().catch(() => {}).then(() => { i.decoding = "sync"; }); });
+    if ("IntersectionObserver" in window) { const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { near.disconnect(); warm(); } }, { rootMargin: "300% 0px" }); near.observe(box); } else warm();
     // a phone: the first time the shelf is seen it slides a little and comes back, to show that it moves
     if (!calm && matchMedia("(max-width:760px)").matches && "IntersectionObserver" in window) {
       let hint = null; const stop = () => { hint && hint.cancel(); io.disconnect(); };

@@ -44,7 +44,7 @@
   
   
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..500;1,6..96,400..500&display=swap">
-<link rel="stylesheet" href="css/home-new.css?v=9">
+<link rel="stylesheet" href="css/home-new.css?v=10">
 <link rel="stylesheet" href="css/home-match.css?v=4">
 <link rel="stylesheet" href="css/home-scenes.css?v=5">
 <link rel="stylesheet" href="css/home-rooms.css?v=5">
@@ -56,15 +56,15 @@
 <link rel="stylesheet" href="css/home-phone.css?v=5">
 <link rel="stylesheet" href="css/home-more.css?v=15">
 <link rel="stylesheet" href="css/home-touch.css?v=43">
-<script src="js/home-new.js?v=9" defer></script>
-<script src="js/home-grains.js?v=10" defer></script>
+<script src="js/home-new.js?v=10" defer></script>
+<script src="js/home-grains.js?v=11" defer></script>
 <script src="js/home-scenes.js?v=3" defer></script>
 <script src="js/home-book.js?v=8" defer></script>
-<script src="js/home-shelf.js?v=7" defer></script>
-<script src="js/home-stones.js?v=8" defer></script>
+<script src="js/home-shelf.js?v=8" defer></script>
+<script src="js/home-stones.js?v=9" defer></script>
 <script src="js/home-grow.js?v=6" defer></script>
 <script src="js/home-more.js?v=3" defer></script>
-<script src="js/home-touch.js?v=29" defer></script>
+<script src="js/home-touch.js?v=30" defer></script>
   
 </head>
 <body class="tpl-home at-hero">
@@ -242,8 +242,8 @@
       
       <picture>
         
-        <source media="(max-aspect-ratio:6/5)" srcset="img/hero/morning-tall.webp" width="1904" height="2135">
-        <img class="lk__pic" src="img/hero/morning-wide.webp" alt="" width="3000" height="1778" decoding="async" fetchpriority="high">
+        <source media="(max-aspect-ratio:6/5)" srcset="img/hero/water-tall.webp" width="1904" height="2415">
+        <img class="lk__pic" src="img/hero/water-wide.webp" alt="" width="3000" height="2078" decoding="async" fetchpriority="high">
       </picture>
       <canvas class="lk__water"></canvas>
       <img class="lk__drop lk__drop--bead" src="img/hero/drop.webp" alt="" width="80" height="82">
@@ -261,6 +261,32 @@
     
     <div class="gr-stage" data-grains aria-hidden="true"><div class="gr-dusk"></div><canvas></canvas></div>
   </div>
+  <script>
+  /* Runs before the banner is first painted. Measures the screen that is really visible (some phones keep a bar at the bottom) and the free room under the words,
+     and gives both to css/home-new.css. Scrolling never changes it, so nothing jumps when a phone's bars slide away. */
+  (function (lk) {
+    var copy = lk.querySelector(".lk__copy"), probe = document.createElement("i"), see = 0, wide = 0, told = "";
+    probe.style.cssText = "position:absolute;visibility:hidden;width:0;height:100vh;height:100svh"; lk.appendChild(probe);
+    function seen() { var v = window.visualViewport, a = [innerHeight, probe.offsetHeight || innerHeight]; if (v && v.scale < 1.02) a.push(v.height); return Math.round(Math.min.apply(0, a)); }
+    function fit() {
+      var w = lk.clientWidth, h = seen(), finger = matchMedia("(pointer:coarse)").matches, typing = /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName); if (!w) return;
+      if (!see || w !== wide || !finger || (h < see && scrollY < 8 && !typing)) { see = h; wide = w; }
+      lk.style.setProperty("--see", see + "px");
+      var tall = matchMedia("(max-aspect-ratio:6/5)").matches, s = 0, t;
+      for (t = 0; t < 4; t++) {
+        lk.classList.toggle("is-t1", t > 0); lk.classList.toggle("is-t2", t > 1); lk.classList.toggle("is-t3", t > 2);
+        if (tall) { s = (see - copy.offsetTop - copy.offsetHeight - Math.max(8, see * .018)) / 661; if (s >= Math.min(see * .00056, w / 690)) break; }   /* 661: from the top of the flower to below the rings, in picture units */
+        else if (copy.offsetHeight <= (see * .8 - (document.querySelector(".hdr") || copy).offsetHeight) * (see < 460 ? 1.2 : 1)) break;
+      }
+      if (tall) lk.style.setProperty("--fit", Math.max(.1, Math.min(s, w / 690, see * .00086)).toFixed(4) + "px"); else lk.style.removeProperty("--fit");
+      var now = lk.style.cssText + lk.className; if (now !== told) { told = now; lk.dispatchEvent(new Event("sb:fit", { bubbles: true })); }
+    }
+    fit(); addEventListener("resize", fit, { passive: true }); addEventListener("pageshow", fit); addEventListener("load", fit);
+    if (window.visualViewport) visualViewport.addEventListener("resize", fit);
+    if (document.fonts) document.fonts.ready.then(fit);
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(copy);
+  })(document.currentScript.parentNode.querySelector(".lk"));
+  </script>
 </section>
 
 <section class="sec sec--white sp-md notes-sec">
@@ -322,9 +348,9 @@
   <div class="shf__stage">
     <div class="shf__row" data-shelf-row>
       <div class="shf__track">
-        <img src="img/shelf/empty-1.webp?v=2" srcset="img/shelf/empty-1-m.webp?v=2 1329w, img/shelf/empty-1.webp?v=2 2659w" sizes="max(900px, 86vw)" width="2659" height="1240" alt="" loading="lazy" decoding="async"><img src="img/shelf/empty-2.webp?v=2" srcset="img/shelf/empty-2-m.webp?v=2 1329w, img/shelf/empty-2.webp?v=2 2659w" sizes="max(900px, 86vw)" width="2659" height="1240" alt="" loading="lazy" decoding="async">
+        <img src="img/shelf/empty-1.webp?v=2" srcset="img/shelf/empty-1-m.webp?v=2 1329w, img/shelf/empty-1.webp?v=2 2659w" sizes="max(900px, 86vw)" width="2659" height="1240" alt="" loading="eager" fetchpriority="low" decoding="async" data-shelf-pic><img src="img/shelf/empty-2.webp?v=2" srcset="img/shelf/empty-2-m.webp?v=2 1329w, img/shelf/empty-2.webp?v=2 2659w" sizes="max(900px, 86vw)" width="2659" height="1240" alt="" loading="eager" fetchpriority="low" decoding="async" data-shelf-pic>
         <div class="shf__sun" aria-hidden="true"><i data-shelf-sun></i></div>
-        <ul><li class="is-on" style="--x:6.854%;--f:0.0000"><button type="button" aria-pressed="true" aria-controls="shf-6"><span>Relationship</span></button><b class="shf__ob" style="left:2.369%;top:46.210%;width:8.970%" aria-hidden="true"><i><img src="img/shelf/o-cups.webp?v=2" srcset="img/shelf/o-cups-m.webp?v=2 1x, img/shelf/o-cups.webp?v=2 1.5x" width="477" height="234" alt="" loading="lazy" decoding="async"></i></b></li><li class="" style="--x:16.689%;--f:0.1132"><button type="button" aria-pressed="false" aria-controls="shf-7"><span>Pre-Marital</span></button><b class="shf__ob" style="left:12.881%;top:55.000%;width:7.616%" aria-hidden="true"><i><img src="img/shelf/o-rings.webp?v=2" srcset="img/shelf/o-rings-m.webp?v=2 1x, img/shelf/o-rings.webp?v=2 1.5x" width="405" height="153" alt="" loading="lazy" decoding="async"></i></b></li><li class="" style="--x:26.166%;--f:0.2223"><button type="button" aria-pressed="false" aria-controls="shf-9"><span>Parents</span></button><b class="shf__ob" style="left:22.885%;top:45.806%;width:6.563%" aria-hidden="true"><i><img src="img/shelf/o-shoes.webp?v=2" srcset="img/shelf/o-shoes-m.webp?v=2 1x, img/shelf/o-shoes.webp?v=2 1.5x" width="349" height="254" alt="" loading="lazy" decoding="async"></i></b></li><li class="" style="--x:35.859%;--f:0.3338"><button type="button" aria-pressed="false" aria-controls="shf-13"><span>Breakup Recovery</span></button><b class="shf__ob" style="left:31.910%;top:47.177%;width:7.898%" aria-hidden="true"><i><img src="img/shelf/o-mended.webp?v=2" srcset="img/shelf/o-mended-m.webp?v=2 1x, img/shelf/o-mended.webp?v=2 1.5x" width="420" height="235" alt="" loading="lazy" decoding="async"></i></b></li><li class="" style="--x:45.844%;--f:0.4488"><button type="button" aria-pressed="false" aria-controls="shf-12"><span>Stress Relief</span></button><b class="shf__ob" style="left:42.817%;top:42.016%;width:6.055%" aria-hidden="true"><i><img src="img/shelf/o-stones.webp?v=2" srcset="img/shelf/o-stones-m.webp?v=2 1x, img/shelf/o-stones.webp?v=2 1.5x" width="322" height="300" alt="" loading="lazy" decoding="async"></i></b></li><li class="" style="--x:54.438%;--f:0.5477"><button type="button" aria-pressed="false" aria-controls="shf-8"><span>Post-Marital</span></button><b class="shf__ob" style="left:51.636%;top:27.177%;width:5.604%" aria-hidden="true"><i><img src="img/shelf/o-candles.webp?v=2" srcset="img/shelf/o-candles-m.webp?v=2 1x, img/shelf/o-candles.webp?v=2 1.5x" width="298" height="497" alt="" loading="lazy" decoding="async"></i></b></li><li class="" style="--x:63.699%;--f:0.6543"><button type="button" aria-pressed="false" aria-controls="shf-10"><span>Child Therapy</span></button><b class="shf__ob" style="left:60.643%;top:48.629%;width:6.111%" aria-hidden="true"><i><img src="img/shelf/o-elephant.webp?v=2" srcset="img/shelf/o-elephant-m.webp?v=2 1x, img/shelf/o-elephant.webp?v=2 1.5x" width="325" height="228" alt="" loading="lazy" decoding="async"></i></b></li><li class="" style="--x:73.355%;--f:0.7654"><button type="button" aria-pressed="false" aria-controls="shf-11"><span>Teens</span></button><b class="shf__ob" style="left:68.578%;top:46.613%;width:9.552%" aria-hidden="true"><i><img src="img/shelf/o-headphones.webp?v=2" srcset="img/shelf/o-headphones-m.webp?v=2 1x, img/shelf/o-headphones.webp?v=2 1.5x" width="508" height="261" alt="" loading="lazy" decoding="async"></i></b></li><li class="" style="--x:84.336%;--f:0.8918"><button type="button" aria-pressed="false" aria-controls="shf-14"><span>Family Therapy</span></button><b class="shf__ob" style="left:80.857%;top:40.242%;width:6.958%" aria-hidden="true"><i><img src="img/shelf/o-bowls.webp?v=2" srcset="img/shelf/o-bowls-m.webp?v=2 1x, img/shelf/o-bowls.webp?v=2 1.5x" width="370" height="324" alt="" loading="lazy" decoding="async"></i></b></li><li class="" style="--x:93.738%;--f:1.0000"><button type="button" aria-pressed="false" aria-controls="shf-15"><span>Individual</span></button><b class="shf__ob" style="left:91.331%;top:24.516%;width:4.814%" aria-hidden="true"><i><img src="img/shelf/o-calla.webp?v=2" srcset="img/shelf/o-calla-m.webp?v=2 1x, img/shelf/o-calla.webp?v=2 1.5x" width="256" height="527" alt="" loading="lazy" decoding="async"></i></b></li></ul>
+        <ul><li class="is-on" style="--x:6.854%;--f:0.0000"><button type="button" aria-pressed="true" aria-controls="shf-6"><span>Relationship</span></button><b class="shf__ob" style="left:2.369%;top:46.210%;width:8.970%" aria-hidden="true"><i><img src="img/shelf/o-cups.webp?v=2" srcset="img/shelf/o-cups-m.webp?v=2 1x, img/shelf/o-cups.webp?v=2 1.5x" width="477" height="234" alt="" loading="eager" fetchpriority="low" decoding="async" data-shelf-pic></i></b></li><li class="" style="--x:16.689%;--f:0.1132"><button type="button" aria-pressed="false" aria-controls="shf-7"><span>Pre-Marital</span></button><b class="shf__ob" style="left:12.881%;top:55.000%;width:7.616%" aria-hidden="true"><i><img src="img/shelf/o-rings.webp?v=2" srcset="img/shelf/o-rings-m.webp?v=2 1x, img/shelf/o-rings.webp?v=2 1.5x" width="405" height="153" alt="" loading="eager" fetchpriority="low" decoding="async" data-shelf-pic></i></b></li><li class="" style="--x:26.166%;--f:0.2223"><button type="button" aria-pressed="false" aria-controls="shf-9"><span>Parents</span></button><b class="shf__ob" style="left:22.885%;top:45.806%;width:6.563%" aria-hidden="true"><i><img src="img/shelf/o-shoes.webp?v=2" srcset="img/shelf/o-shoes-m.webp?v=2 1x, img/shelf/o-shoes.webp?v=2 1.5x" width="349" height="254" alt="" loading="eager" fetchpriority="low" decoding="async" data-shelf-pic></i></b></li><li class="" style="--x:35.859%;--f:0.3338"><button type="button" aria-pressed="false" aria-controls="shf-13"><span>Breakup Recovery</span></button><b class="shf__ob" style="left:31.910%;top:47.177%;width:7.898%" aria-hidden="true"><i><img src="img/shelf/o-mended.webp?v=2" srcset="img/shelf/o-mended-m.webp?v=2 1x, img/shelf/o-mended.webp?v=2 1.5x" width="420" height="235" alt="" loading="eager" fetchpriority="low" decoding="async" data-shelf-pic></i></b></li><li class="" style="--x:45.844%;--f:0.4488"><button type="button" aria-pressed="false" aria-controls="shf-12"><span>Stress Relief</span></button><b class="shf__ob" style="left:42.817%;top:42.016%;width:6.055%" aria-hidden="true"><i><img src="img/shelf/o-stones.webp?v=2" srcset="img/shelf/o-stones-m.webp?v=2 1x, img/shelf/o-stones.webp?v=2 1.5x" width="322" height="300" alt="" loading="eager" fetchpriority="low" decoding="async" data-shelf-pic></i></b></li><li class="" style="--x:54.438%;--f:0.5477"><button type="button" aria-pressed="false" aria-controls="shf-8"><span>Post-Marital</span></button><b class="shf__ob" style="left:51.636%;top:27.177%;width:5.604%" aria-hidden="true"><i><img src="img/shelf/o-candles.webp?v=2" srcset="img/shelf/o-candles-m.webp?v=2 1x, img/shelf/o-candles.webp?v=2 1.5x" width="298" height="497" alt="" loading="eager" fetchpriority="low" decoding="async" data-shelf-pic></i></b></li><li class="" style="--x:63.699%;--f:0.6543"><button type="button" aria-pressed="false" aria-controls="shf-10"><span>Child Therapy</span></button><b class="shf__ob" style="left:60.643%;top:48.629%;width:6.111%" aria-hidden="true"><i><img src="img/shelf/o-elephant.webp?v=2" srcset="img/shelf/o-elephant-m.webp?v=2 1x, img/shelf/o-elephant.webp?v=2 1.5x" width="325" height="228" alt="" loading="eager" fetchpriority="low" decoding="async" data-shelf-pic></i></b></li><li class="" style="--x:73.355%;--f:0.7654"><button type="button" aria-pressed="false" aria-controls="shf-11"><span>Teens</span></button><b class="shf__ob" style="left:68.578%;top:46.613%;width:9.552%" aria-hidden="true"><i><img src="img/shelf/o-headphones.webp?v=2" srcset="img/shelf/o-headphones-m.webp?v=2 1x, img/shelf/o-headphones.webp?v=2 1.5x" width="508" height="261" alt="" loading="eager" fetchpriority="low" decoding="async" data-shelf-pic></i></b></li><li class="" style="--x:84.336%;--f:0.8918"><button type="button" aria-pressed="false" aria-controls="shf-14"><span>Family Therapy</span></button><b class="shf__ob" style="left:80.857%;top:40.242%;width:6.958%" aria-hidden="true"><i><img src="img/shelf/o-bowls.webp?v=2" srcset="img/shelf/o-bowls-m.webp?v=2 1x, img/shelf/o-bowls.webp?v=2 1.5x" width="370" height="324" alt="" loading="eager" fetchpriority="low" decoding="async" data-shelf-pic></i></b></li><li class="" style="--x:93.738%;--f:1.0000"><button type="button" aria-pressed="false" aria-controls="shf-15"><span>Individual</span></button><b class="shf__ob" style="left:91.331%;top:24.516%;width:4.814%" aria-hidden="true"><i><img src="img/shelf/o-calla.webp?v=2" srcset="img/shelf/o-calla-m.webp?v=2 1x, img/shelf/o-calla.webp?v=2 1.5x" width="256" height="527" alt="" loading="eager" fetchpriority="low" decoding="async" data-shelf-pic></i></b></li></ul>
       </div>
     </div>
     <span class="shf__perch" data-perch="card" data-perch-scale=".34" aria-hidden="true"></span>
@@ -577,24 +603,8 @@
 <section class="sec hx hx-inv" data-invites>
   <div class="wrap"><header class="xh xh--c"><p class="eyebrow" data-reveal>Bloom Circles</p><h2 class="h2" data-split>Gather, breathe, <em class="bloom-word">belong</em></h2><p class="lead" data-reveal>Join our community walks, stress relief evenings and support circles.</p></header>
 </div>
-  <div class="hx-inv__roll"><div class="hx-inv__row"><article class="hx-card" style="--i:0" data-invite><div class="hx-card__in">
-      <p class="hx-card__d"><time datetime="2026-12-29T18:00:00+05:30">29 December</time> · Today</p>
-      <h3>Couples Date Night: Love Languages</h3>
-      <p class="hx-card__k">Couples Gathering</p>
-      <p class="hx-card__s">A playful evening of games and guided conversations to help couples feel closer.</p>
-      <p class="hx-card__w"><strong>6:00 PM – 8:00 PM</strong><br>Garden café venue</p>
-      <p class="hx-card__p"><strong>₹1,200</strong> <small>12 spots left</small></p>
-      <button type="button" class="btn btn--primary" data-rsvp="12" data-title="Couples Date Night: Love Languages" data-when="Tuesday, 29 December · 6:00 PM" data-cat="Couples Gathering"><span>Reserve my spot</span></button>
-    </div></article><article class="hx-card hx-card--b" style="--i:1" data-invite><div class="hx-card__in">
-      <p class="hx-card__d"><time datetime="2026-12-31T18:00:00+05:30">31 December</time> · In 2 days</p>
-      <h3>Overcome &amp; Bloom: Breakup Recovery Circle</h3>
-      <p class="hx-card__k">Breakup Recovery</p>
-      <p class="hx-card__s">A gentle, confidential group for anyone healing from a breakup or separation.</p>
-      <p class="hx-card__w"><strong>6:00 PM – 7:30 PM</strong><br>Online</p>
-      <p class="hx-card__p"><strong>₹300</strong> <small>15 spots left</small></p>
-      <button type="button" class="btn btn--primary" data-rsvp="13" data-title="Overcome &amp; Bloom: Breakup Recovery Circle" data-when="Thursday, 31 December · 6:00 PM" data-cat="Breakup Recovery"><span>Reserve my spot</span></button>
-    </div></article>
-    <img class="hx-inv__rb" src="img/invite/ribbon.webp" alt="" width="262" height="1254" loading="lazy" decoding="async"></div></div>
+  <div class="hx-inv__roll"><div class="hx-inv__row"><p class="hx-none">New gatherings are blooming soon. Follow us or join the newsletter to hear first.</p>
+    </div></div>
   <div class="wrap"><div class="hx-btns hx-btns--c" data-reveal><a class="btn btn--ghost" href="#soon"><span>See all gatherings</span><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a></div></div>
 </section>
 
@@ -709,7 +719,7 @@
       <p><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg><span><small>Open</small>Mon–Sat · 9:00 AM – 8:00 PM IST</span></p>
     </address>
     <div class="gf__base"><p class="gf__care">SoulBloom is not an emergency service. If you are in crisis, call Tele-MANAS 14416 or your local emergency number.</p>
-      <div class="gf__line"><p>© 2026 SoulBloom Relationship Consultancy. Made with care in India.</p><nav aria-label="Legal"><a href="#soon">Privacy policy</a><a href="#soon">Terms of use</a><a href="#soon">Cancellation &amp; refunds</a></nav></div></div>
+      <div class="gf__line"><p>© 2027 SoulBloom Relationship Consultancy. Made with care in India.</p><nav aria-label="Legal"><a href="#soon">Privacy policy</a><a href="#soon">Terms of use</a><a href="#soon">Cancellation &amp; refunds</a></nav></div></div>
   </div>
 </footer>
 
